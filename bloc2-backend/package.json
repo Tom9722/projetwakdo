@@ -1,0 +1,22 @@
+{
+    "name": "wakdo-back-thomas",
+    "version": "0.1.0",
+    "type": "module",
+    "private": true,
+    "main": "serveur.js",
+    "scripts": {
+        "start": "node serveur.js",
+        "dev": "node --watch serveur.js",
+        "comptes": "node graine.js",
+        "test": "node --test tests/"
+    },
+    "dependencies": {
+        "bcryptjs": "^2.4.3",
+        "express": "^4.19.2",
+        "express-session": "^1.18.0",
+        "mysql2": "^3.11.0"
+    },
+    "engines": {
+        "node": ">=18"
+    }
+}

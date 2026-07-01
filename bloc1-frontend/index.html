@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Borne Wakdo : commande sur place ou à emporter en libre-service.">
+    <meta name="theme-color" content="#1e3a5f">
+    <meta property="og:title" content="Wakdo — borne de commande">
+    <meta property="og:description" content="Passez commande chez Wakdo en quelques touches : sur place ou à emporter.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="data/insigne.svg">
+    <title>Wakdo — borne de commande</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tippy.js@6/dist/tippy.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <section class="liminaire" id="liminaire" role="region" aria-label="Choix du service">
+        <div class="liminaire-carte">
+            <p class="liminaire-marque">Wakdo</p>
+            <h1>Bienvenue, on commence comment ?</h1>
+            <div class="liminaire-choix">
+                <button class="liminaire-touche" onclick="amorcer('sur_place')" aria-label="Commander sur place">
+                    <span class="liminaire-emblème" aria-hidden="true">🍽️</span>
+                    <span>Sur place</span>
+                </button>
+                <button class="liminaire-touche" onclick="amorcer('emporter')" aria-label="Commander à emporter">
+                    <span class="liminaire-emblème" aria-hidden="true">🥡</span>
+                    <span>À emporter</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <header class="frise" id="frise" hidden>
+        <span class="frise-marque">Wakdo</span>
+        <span class="frise-mode" id="friseMode"></span>
+        <button class="frise-pochette" onclick="ouvrirPochette()" aria-label="Ouvrir ma pochette">
+            Ma pochette <span class="frise-vignette" id="vignette" aria-live="polite" aria-label="articles dans la pochette">0</span>
+        </button>
+    </header>
+
+    <nav class="bandes" id="bandes" hidden aria-label="Rubriques de la carte"></nav>
+
+    <main class="cellier" id="cellier" hidden>
+        <h2 class="cellier-titre" id="cellierTitre">Menus</h2>
+        <div class="ronde" id="ronde"></div>
+    </main>
+
+    <aside class="pochette" id="pochette" hidden aria-label="Ma pochette">
+        <div class="pochette-tete">
+            <h2>Ma pochette</h2>
+            <button class="pochette-clore" onclick="fermerPochette()" aria-label="Fermer la pochette">×</button>
+        </div>
+        <ul class="pochette-liste" id="pochetteListe"></ul>
+        <p class="pochette-total">Total : <span id="pochetteTotal">0.00</span> €</p>
+        <button class="bouton-massif" onclick="ouvrirSaisie()">Valider ma pochette</button>
+    </aside>
+
+    <div class="voile-modale" id="voileCompose" hidden role="dialog" aria-modal="true" aria-labelledby="composeTitre">
+        <div class="encadre">
+            <button class="encadre-clore" onclick="fermerCompose()" aria-label="Fermer la composition">×</button>
+            <h2 id="composeTitre">Composer mon menu</h2>
+            <p class="encadre-aide">Choisissez un accompagnement, une boisson et une sauce.</p>
+            <div id="composeCorps"></div>
+            <button class="bouton-massif" onclick="validerCompose()">Ajouter à la pochette</button>
+        </div>
+    </div>
+
+    <div class="voile-modale" id="voileSaisie" hidden role="dialog" aria-modal="true" aria-labelledby="saisieTitre">
+        <div class="encadre">
+            <button class="encadre-clore" onclick="fermerSaisie()" aria-label="Fermer la validation">×</button>
+            <h2 id="saisieTitre">Dernière étape</h2>
+            <label for="champRetrait">
+                <span class="visue-cachée">Numéro de retrait, entre 1 et 999</span>
+                <span aria-hidden="true">Choisissez le numéro qui servira à appeler votre commande.</span>
+            </label>
+            <input type="number" id="champRetrait" min="1" max="999" placeholder="exemple : 73" required aria-describedby="signalRetrait" inputmode="numeric">
+            <p class="signal" id="signalRetrait" role="alert" aria-live="assertive" hidden>Indiquez un numéro entre 1 et 999.</p>
+            <button class="bouton-massif" onclick="transmettre()">Transmettre la commande</button>
+        </div>
+    </div>
+
+    <div class="voile-modale" id="voileTicket" hidden role="dialog" aria-modal="true" aria-labelledby="ticketTitre">
+        <div class="ticket">
+            <p class="ticket-marque">Wakdo</p>
+            <p class="ticket-libellé" id="ticketTitre">Numéro de retrait</p>
+            <p class="ticket-numero" id="ticketNumero" aria-live="polite">—</p>
+            <p class="ticket-mode" id="ticketMode"></p>
+            <ul class="ticket-detail" id="ticketDetail"></ul>
+            <p class="ticket-total" id="ticketTotal"></p>
+            <p class="ticket-attente" id="ticketAttente"></p>
+            <button class="bouton-massif" onclick="repartir()">Nouvelle commande</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/@popperjs/core@2"></script>
+    <script src="https://unpkg.com/tippy.js@6"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+services:
+  proxy:
+    build:
+      context: ..
+      dockerfile: bloc5-devops/docker/Dockerfile.proxy
+    image: thomas-wakdo/proxy
+    container_name: arriere_proxy
+    ports:
+      - "80:80"
+    depends_on:
+      back:
+        condition: service_started
+    networks:
+      - arriere_net
+    restart: unless-stopped
+
+  back:
+    build:
+      context: ..
+      dockerfile: bloc5-devops/docker/Dockerfile.back
+    image: thomas-wakdo/back
+    container_name: arriere_back
+    environment:
+      DB_HOTE: bdd
+      DB_PORT: 3306
+      DB_BASE: ${DB_BASE}
+      DB_USER: ${DB_USER}
+      DB_MDP: ${DB_MDP}
+      SESSION_SECRET: ${SESSION_SECRET}
+      NODE_ENV: production
+      PORT: 8000
+    depends_on:
+      bdd:
+        condition: service_healthy
+    networks:
+      - arriere_net
+    restart: unless-stopped
+
+  bdd:
+    image: mysql:8.0
+    container_name: arriere_bdd
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT}
+      MYSQL_DATABASE: ${DB_BASE}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_MDP}
+    volumes:
+      - arriere_data:/var/lib/mysql
+      - ../bloc2-backend/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - arriere_net
+    restart: unless-stopped
+
+volumes:
+  arriere_data:
+
+networks:
+  arriere_net:
+    driver: bridge

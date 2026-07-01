@@ -1,0 +1,86 @@
+{
+    "menus": [
+        { "nom": "Menu Le 280", "prix": 11.20, "type": "menu", "visuel": "/burgers/280.png", "detail": "Burger Le 280 + accompagnement + boisson" },
+        { "nom": "Menu Big Mac", "prix": 10.40, "type": "menu", "visuel": "/burgers/BIGMAC.png", "detail": "Big Mac + accompagnement + boisson" },
+        { "nom": "Menu Big Tasty", "prix": 11.80, "type": "menu", "visuel": "/burgers/BIG_TASTY_1_VIANDE.png", "detail": "Big Tasty + accompagnement + boisson" },
+        { "nom": "Menu McChicken", "prix": 9.40, "type": "menu", "visuel": "/burgers/MCCHICKEN.png", "detail": "McChicken + accompagnement + boisson" },
+        { "nom": "Menu CBO", "prix": 10.90, "type": "menu", "visuel": "/burgers/CBO.png", "detail": "CBO + accompagnement + boisson" }
+    ],
+    "sandwichs": [
+        { "nom": "Croque McDo", "prix": 3.20, "type": "seul", "visuel": "/encas/croc-mc-do.png" },
+        { "nom": "P'tit wrap ranch", "prix": 3.20, "type": "seul", "visuel": "/wraps/PTIT_WRAP_RANCH.png" },
+        { "nom": "P'tit wrap chèvre", "prix": 3.20, "type": "seul", "visuel": "/wraps/PTIT_WRAP_CHEVRE.png" },
+        { "nom": "Cheeseburger", "prix": 2.40, "type": "seul", "visuel": "/encas/cheeseburger.png" }
+    ],
+    "burgers": [
+        { "nom": "Le 280", "prix": 7.80, "type": "seul", "visuel": "/burgers/280.png" },
+        { "nom": "Big Mac", "prix": 6.50, "type": "seul", "visuel": "/burgers/BIGMAC.png" },
+        { "nom": "Big Tasty", "prix": 7.90, "type": "seul", "visuel": "/burgers/BIG_TASTY_1_VIANDE.png" },
+        { "nom": "Big Tasty Bacon", "prix": 8.40, "type": "seul", "visuel": "/burgers/BIG_TASTY_BACON_1_VIANDE.png" },
+        { "nom": "CBO", "prix": 6.90, "type": "seul", "visuel": "/burgers/CBO.png" },
+        { "nom": "McChicken", "prix": 5.50, "type": "seul", "visuel": "/burgers/MCCHICKEN.png" },
+        { "nom": "McCrispy", "prix": 6.20, "type": "seul", "visuel": "/burgers/MCCRISPY.png" },
+        { "nom": "McFish", "prix": 5.90, "type": "seul", "visuel": "/burgers/MCFISH.png" },
+        { "nom": "Royal Bacon", "prix": 6.60, "type": "seul", "visuel": "/burgers/ROYALBACON.png" },
+        { "nom": "Royal Cheese", "prix": 6.40, "type": "seul", "visuel": "/burgers/ROYALCHEESE.png" },
+        { "nom": "Royal Deluxe", "prix": 6.80, "type": "seul", "visuel": "/burgers/ROYALDELUXE.png" }
+    ],
+    "frites": [
+        { "nom": "Petite frite", "prix": 1.60, "type": "seul", "visuel": "/frites/PETITE_FRITE.png" },
+        { "nom": "Moyenne frite", "prix": 2.40, "type": "seul", "visuel": "/frites/MOYENNE_FRITE.png" },
+        { "nom": "Grande frite", "prix": 3.50, "type": "seul", "visuel": "/frites/GRANDE_FRITE.png" },
+        { "nom": "Potatoes", "prix": 2.80, "type": "seul", "visuel": "/frites/POTATOES.png" },
+        { "nom": "Grande potatoes", "prix": 4.10, "type": "seul", "visuel": "/frites/GRANDE_POTATOES.png" }
+    ],
+    "accompagnements": [
+        { "nom": "Moyenne frite", "prix": 0 },
+        { "nom": "Potatoes", "prix": 0 },
+        { "nom": "Petite salade", "prix": 0 }
+    ],
+    "boissons": [
+        { "nom": "Coca-Cola 33cl", "prix": 2.10, "type": "seul", "visuel": "/boissons/coca-cola.png" },
+        { "nom": "Coca-Cola sans sucres 33cl", "prix": 2.10, "type": "seul", "visuel": "/boissons/coca-sans-sucres.png" },
+        { "nom": "Fanta 33cl", "prix": 2.10, "type": "seul", "visuel": "/boissons/fanta.png" },
+        { "nom": "Ice Tea pêche 33cl", "prix": 2.30, "type": "seul", "visuel": "/boissons/ice-tea-peche.png" },
+        { "nom": "Eau plate 50cl", "prix": 1.90, "type": "seul", "visuel": "/boissons/eau.png" },
+        { "nom": "Jus d'orange", "prix": 2.50, "type": "seul", "visuel": "/boissons/jus-orange.png" },
+        { "nom": "Jus de pomme bio", "prix": 2.50, "type": "seul", "visuel": "/boissons/jus-pomme-bio.png" },
+        { "nom": "Thé vert citron sans sucres", "prix": 2.40, "type": "seul", "visuel": "/boissons/the-vert-citron-sans-sucres.png" }
+    ],
+    "sauces": [
+        { "nom": "Ketchup", "prix": 0.60, "type": "seul", "visuel": "/sauces/ketchup.png" },
+        { "nom": "Classic barbecue", "prix": 0.60, "type": "seul", "visuel": "/sauces/classic-barbecue.png" },
+        { "nom": "Classic moutarde", "prix": 0.60, "type": "seul", "visuel": "/sauces/classic-moutarde.png" },
+        { "nom": "Creamy deluxe", "prix": 0.60, "type": "seul", "visuel": "/sauces/cremy-deluxe.png" },
+        { "nom": "Sauce curry", "prix": 0.60, "type": "seul", "visuel": "/sauces/sauce-curry.png" },
+        { "nom": "Sauce chinoise", "prix": 0.60, "type": "seul", "visuel": "/sauces/sauce-chinoise.png" },
+        { "nom": "Sauce pommes frites", "prix": 0.60, "type": "seul", "visuel": "/sauces/sauce-pommes-frite.png" }
+    ],
+    "encas": [
+        { "nom": "Nuggets x4", "prix": 3.60, "type": "seul", "visuel": "/encas/nuggets_4.png" },
+        { "nom": "Nuggets x20", "prix": 8.90, "type": "seul", "visuel": "/encas/nuggets_20.png" },
+        { "nom": "Cheeseburger", "prix": 2.20, "type": "seul", "visuel": "/encas/cheeseburger.png" },
+        { "nom": "Croc McDo", "prix": 2.00, "type": "seul", "visuel": "/encas/croc-mc-do.png" }
+    ],
+    "wraps": [
+        { "nom": "McWrap poulet bacon", "prix": 6.20, "type": "seul", "visuel": "/wraps/MCWRAP-POULET-BACON.png" },
+        { "nom": "McWrap chèvre", "prix": 5.90, "type": "seul", "visuel": "/wraps/mcwrap-chevre.png" },
+        { "nom": "P'tit wrap ranch", "prix": 3.20, "type": "seul", "visuel": "/wraps/PTIT_WRAP_RANCH.png" },
+        { "nom": "P'tit wrap chèvre", "prix": 3.20, "type": "seul", "visuel": "/wraps/PTIT_WRAP_CHEVRE.png" }
+    ],
+    "salades": [
+        { "nom": "Petite salade", "prix": 2.80, "type": "seul", "visuel": "/salades/PETITE-SALADE.png" },
+        { "nom": "Salade Classic Caesar", "prix": 7.20, "type": "seul", "visuel": "/salades/SALADE_CLASSIC_CAESAR.png" },
+        { "nom": "Salade Italian Mozza", "prix": 7.40, "type": "seul", "visuel": "/salades/SALADE_ITALIAN_MOZZA.png" }
+    ],
+    "desserts": [
+        { "nom": "Sundae", "prix": 2.70, "type": "seul", "visuel": "/desserts/sunday.png" },
+        { "nom": "McFleury", "prix": 3.30, "type": "seul", "visuel": "/desserts/MCFleury.png" },
+        { "nom": "Cookie", "prix": 1.60, "type": "seul", "visuel": "/desserts/cookie.png" },
+        { "nom": "Brownies", "prix": 2.30, "type": "seul", "visuel": "/desserts/brownies.png" },
+        { "nom": "Muffin", "prix": 2.00, "type": "seul", "visuel": "/desserts/muffin.png" },
+        { "nom": "Macarons", "prix": 2.40, "type": "seul", "visuel": "/desserts/macarons.png" },
+        { "nom": "Doughnut", "prix": 2.10, "type": "seul", "visuel": "/desserts/doghnut.png" },
+        { "nom": "Cheesecake fraise", "prix": 2.90, "type": "seul", "visuel": "/desserts/cheesecake_fraise.png" }
+    ]
+}

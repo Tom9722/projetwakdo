@@ -1,0 +1,145 @@
+/* Borne Wakdo — Thomas
+   Palette : bleu nuit (#1e3a5f) + sable (#e8d9b8) + ardoise (#475569) + albâtre (#f7f4ec)
+   Police  : Inter */
+
+:root {
+    --bleu: #1e3a5f;
+    --bleu-fonce: #14283e;
+    --sable: #e8d9b8;
+    --sable-pale: #f1e7cf;
+    --ardoise: #475569;
+    --albatre: #f7f4ec;
+    --carte: #ffffff;
+    --bord: #d8d2c1;
+    --alerte: #b04a35;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--albatre); color: var(--bleu-fonce); line-height: 1.5; }
+
+.visue-cachée {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0);
+    white-space: nowrap; border: 0;
+}
+
+/* L'attribut HTML hidden doit toujours masquer l'élément,
+   même quand le CSS lui donne un display: grid ou flex. */
+[hidden] { display: none !important; }
+
+/* Écran d'accueil */
+.liminaire { min-height: 100vh; display: grid; place-items: center; background: radial-gradient(circle at 30% 20%, var(--bleu) 0%, var(--bleu-fonce) 100%); color: var(--albatre); padding: 1rem; }
+.liminaire-carte { background: var(--albatre); color: var(--bleu-fonce); border-radius: 22px; padding: 2.4rem 2rem; max-width: 540px; width: 92vw; text-align: center; box-shadow: 0 24px 50px rgba(20, 40, 62, .4); }
+.liminaire-marque { font-size: 2.4rem; font-weight: 700; color: var(--bleu); margin: 0 0 .6rem; letter-spacing: 1px; }
+.liminaire-carte h1 { font-size: 1.4rem; margin: 0 0 1.6rem; }
+.liminaire-choix { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.liminaire-touche { flex: 1 1 180px; background: var(--carte); color: var(--bleu-fonce); border: 2px solid var(--sable); border-radius: 14px; padding: 1.4rem 1rem; font-family: inherit; font-weight: 600; font-size: 1.05rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+.liminaire-touche:hover { background: var(--sable-pale); border-color: var(--bleu); }
+.liminaire-emblème { font-size: 2.4rem; }
+
+/* Barre du haut */
+.frise { background: var(--bleu-fonce); color: var(--albatre); padding: .9rem 1.4rem; display: flex; align-items: center; gap: 1rem; border-bottom: 3px solid var(--sable); }
+.frise-marque { font-weight: 700; color: var(--sable); letter-spacing: 1px; font-size: 1.1rem; }
+.frise-mode { color: var(--sable); font-size: .9rem; flex: 1; }
+.frise-pochette { background: var(--bleu); color: var(--albatre); border: 0; padding: .5rem 1rem; border-radius: 10px; font-family: inherit; font-weight: 600; cursor: pointer; }
+.frise-pochette:hover { background: var(--bleu-fonce); border: 1px solid var(--sable); }
+.frise-vignette { background: var(--sable); color: var(--bleu-fonce); padding: .1rem .55rem; border-radius: 999px; font-size: .85rem; margin-left: .3rem; font-weight: 700; }
+
+/* Rubriques */
+.bandes { background: var(--carte); border-bottom: 1px solid var(--bord); padding: .6rem 1rem; display: flex; gap: .4rem; flex-wrap: wrap; }
+.bandes button { background: transparent; color: var(--bleu-fonce); border: 1px solid var(--bord); border-radius: 999px; padding: .35rem .9rem; font-family: inherit; cursor: pointer; }
+.bandes button:hover { background: var(--sable-pale); }
+.bandes .bande-active { background: var(--bleu); color: var(--albatre); border-color: var(--bleu); }
+
+/* Cellier (vitrine produits) */
+.cellier { padding: 1.4rem 1rem 3rem; max-width: 1200px; margin: 0 auto; }
+.cellier-titre { color: var(--bleu); margin: 0 0 1.2rem; }
+.ronde { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+
+.fiche-article { background: var(--carte); border-radius: 14px; padding: 1rem; box-shadow: 0 3px 12px rgba(20, 40, 62, .07); display: flex; flex-direction: column; gap: .5rem; border-top: 4px solid var(--bleu); }
+.fiche-article img { width: 100%; height: 130px; object-fit: contain; }
+.fiche-empreinte { width: 100%; height: 130px; display: grid; place-items: center; font-size: 3rem; background: var(--sable-pale); border-radius: 8px; }
+.fiche-article .fiche-nom { font-weight: 600; margin: .2rem 0; }
+.fiche-article .fiche-tarif { color: var(--bleu); font-weight: 700; }
+.fiche-article button { background: var(--bleu); color: var(--albatre); border: 0; padding: .55rem; border-radius: 10px; font-family: inherit; font-weight: 600; cursor: pointer; margin-top: auto; }
+.fiche-article button:hover { background: var(--bleu-fonce); }
+
+/* Pochette latérale */
+.pochette { position: fixed; top: 0; right: 0; width: 360px; max-width: 92vw; height: 100vh; background: var(--carte); padding: 1.2rem; box-shadow: -10px 0 30px rgba(20, 40, 62, .15); display: flex; flex-direction: column; overflow: hidden; z-index: 60; }
+.pochette-tete { display: flex; align-items: center; justify-content: space-between; }
+.pochette-tete h2 { margin: 0; color: var(--bleu); }
+.pochette-clore { background: transparent; border: 0; font-size: 1.6rem; cursor: pointer; color: var(--ardoise); }
+.pochette-liste { list-style: none; padding: 0; margin: .8rem 0; overflow: auto; flex: 1; }
+.pochette-liste li { padding: .55rem 0; border-bottom: 1px dashed var(--bord); display: flex; justify-content: space-between; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.pochette-libelle { flex: 1 1 100%; font-weight: 500; }
+.pochette-controles { display: flex; align-items: center; gap: .35rem; }
+.pochette-qte { background: var(--albatre); border: 1px solid var(--bord); border-radius: 6px; width: 26px; height: 26px; cursor: pointer; font-weight: 700; color: var(--bleu); font-family: inherit; }
+.pochette-qte:hover { background: var(--sable-pale); }
+.pochette-nombre { min-width: 1.2rem; text-align: center; font-weight: 600; }
+.pochette-prix { margin-left: .4rem; min-width: 4rem; text-align: right; }
+.pochette-otal { background: transparent; border: 0; cursor: pointer; color: var(--alerte); font-size: 1.1rem; padding: 0 .3rem; }
+.pochette-total { font-weight: 700; font-size: 1.15rem; text-align: right; margin: .6rem 0; }
+
+.bouton-massif { background: var(--bleu); color: var(--albatre); border: 0; padding: .8rem 1.2rem; border-radius: 10px; font-family: inherit; font-weight: 600; cursor: pointer; width: 100%; font-size: 1rem; }
+.bouton-massif:hover { background: var(--bleu-fonce); }
+
+/* Modales (composition, saisie numéro, ticket) */
+.voile-modale { position: fixed; inset: 0; background: rgba(20, 40, 62, .55); display: grid; place-items: center; padding: 1rem; z-index: 80; }
+.encadre { background: var(--carte); border-radius: 18px; padding: 1.8rem 2rem; max-width: 520px; width: 100%; position: relative; box-shadow: 0 18px 44px rgba(20, 40, 62, .35); }
+.encadre-clore { position: absolute; top: .8rem; right: 1rem; background: transparent; border: 0; font-size: 1.6rem; cursor: pointer; color: var(--ardoise); }
+.encadre h2 { margin: 0 0 .8rem; color: var(--bleu); }
+.encadre-aide { color: var(--ardoise); font-size: .9rem; }
+.encadre input[type="number"] { width: 100%; padding: .6rem; border: 1px solid var(--bord); border-radius: 8px; font-family: inherit; font-size: 1.2rem; text-align: center; margin: .6rem 0; }
+.encadre input[type="number"]:focus { outline: 2px solid var(--bleu); outline-offset: 1px; }
+.saisie-fausse { border-color: var(--alerte) !important; background: #fff4f1; }
+.signal { color: var(--alerte); font-weight: 500; margin: .3rem 0 1rem; }
+
+/* Bloc composer */
+.compose-bloc { margin: 1rem 0; }
+.compose-bloc h3 { margin: 0 0 .5rem; font-size: 1rem; color: var(--bleu); }
+.compose-bloc .compose-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .5rem; }
+.compose-bloc button { background: var(--albatre); color: var(--bleu-fonce); border: 1px solid var(--bord); border-radius: 8px; padding: .5rem; font-family: inherit; cursor: pointer; }
+.compose-bloc button:hover { background: var(--sable-pale); }
+.compose-bloc .compose-actif { background: var(--sable); border-color: var(--bleu); font-weight: 600; }
+
+/* Ticket */
+.ticket { text-align: center; }
+.ticket-marque { font-size: 2rem; font-weight: 700; color: var(--bleu); margin: 0; }
+.ticket-libellé { color: var(--ardoise); margin: .8rem 0 .2rem; }
+.ticket-numero { font-size: 4rem; font-weight: 700; color: var(--bleu); margin: .2rem 0; }
+.ticket-mode { color: var(--bleu-fonce); margin: 0 0 .8rem; }
+.ticket-detail { list-style: none; padding: .8rem 1rem; margin: .6rem 0; text-align: left; background: var(--albatre); border-radius: 10px; }
+.ticket-detail li { padding: .25rem 0; border-bottom: 1px dashed var(--bord); }
+.ticket-detail li:last-child { border-bottom: 0; }
+.ticket-total { font-weight: 700; font-size: 1.15rem; margin: .5rem 0 .2rem; }
+.ticket-attente { color: var(--ardoise); font-size: .9rem; margin: 0 0 1rem; }
+
+/* Tablette */
+@media (max-width: 900px) {
+    .liminaire-carte h1 { font-size: 1.2rem; }
+    .pochette { width: 320px; }
+    .ronde { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .liminaire-choix { flex-direction: column; }
+    .cellier-titre { font-size: 1.3rem; }
+    .ronde { grid-template-columns: 1fr; }
+    .pochette { width: 100vw; max-width: 100vw; }
+    .bandes { padding: .5rem; gap: .3rem; }
+    .bandes button { font-size: .85rem; padding: .3rem .7rem; }
+    .encadre { padding: 1.4rem 1.2rem; }
+}
+
+/* Impression du ticket */
+@media print {
+    body { background: #ffffff; color: #000000; font-family: serif; }
+    .liminaire, .frise, .bandes, .cellier, .pochette, .voile-modale:not(#voileTicket) { display: none !important; }
+    #voileTicket { position: static; background: none; padding: 0; }
+    .encadre { box-shadow: none; border: 1px dashed #000000; }
+    .ticket-numero { color: #000000; }
+    .encadre-clore, .bouton-massif { display: none; }
+}

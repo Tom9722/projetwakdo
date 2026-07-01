@@ -1,0 +1,19 @@
+# back Node (bloc 2) - thomas
+# image multi-stage : deps prod isolees + image finale legere
+# l'entrypoint entree.sh attend MySQL puis lance graine + serveur
+
+FROM node:20-alpine AS deps
+WORKDIR /app
+COPY bloc2-backend/package.json ./
+RUN npm install --omit=dev
+
+FROM node:20-alpine
+RUN addgroup -g 4200 pilote && adduser -D -H -u 4200 -G pilote pilote
+
+WORKDIR /opt/back
+COPY --chown=pilote:pilote --from=deps /app/node_modules ./node_modules
+COPY --chown=pilote:pilote bloc2-backend/ ./
+
+USER pilote
+EXPOSE 8000
+CMD ["sh", "entree.sh"]
